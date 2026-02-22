@@ -1,20 +1,18 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useState } from "react";
+import { View, Button, StyleSheet } from "react-native";
+
+import Part1 from "./Part1";
+import Part2 from "./Part2";
+import Part3 from "./Part3";
 
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
-}
+  const [screen, setScreen] = useState("home");
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+  const renderScreen = () => {
+    if (screen === "home") return <Part1 goTo={setScreen} />;
+    if (screen === "part2") return <Part2 goTo={setScreen} />;
+    if (screen === "part3") return <Part3 goTo={setScreen} />;
+  };
+
+  return <View style={{ flex: 1 }}>{renderScreen()}</View>;
+}
